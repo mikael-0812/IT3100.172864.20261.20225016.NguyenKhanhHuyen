@@ -1,0 +1,5 @@
+**/bin/
+*.class
+*.asta.lock
+OOP-Lab05-ObjectOrientedTechniques.pdf
+OOP-Lab06-SwingGUIProgramming.pdf

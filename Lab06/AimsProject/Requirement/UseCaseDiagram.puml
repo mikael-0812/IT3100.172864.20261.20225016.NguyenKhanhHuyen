@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+actor Customer
+actor "Store Manager" as Manager
+
+rectangle AIMS {
+  usecase "View store" as ViewStore
+  usecase "See media details" as Details
+  usecase "Play media" as Play
+  usecase "Add media to cart" as AddCart
+  usecase "View current cart" as ViewCart
+  usecase "Filter cart" as Filter
+  usecase "Sort cart" as Sort
+  usecase "Remove media from cart" as RemoveCart
+  usecase "Place order" as Order
+  usecase "Update store" as UpdateStore
+  usecase "Add Book" as AddBook
+  usecase "Add Compact Disc" as AddCD
+  usecase "Add Digital Video Disc" as AddDVD
+  usecase "Validate media input" as ValidateInput
+}
+
+Customer --> ViewStore
+Customer --> ViewCart
+Customer --> AddCart
+Manager --> ViewStore
+Manager --> UpdateStore
+Manager --> Play
+
+ViewStore .> Details : <<extend>>
+ViewStore .> Play : <<extend>>
+ViewCart .> Filter : <<extend>>
+ViewCart .> Sort : <<extend>>
+ViewCart .> RemoveCart : <<extend>>
+ViewCart .> Play : <<extend>>
+ViewCart .> Order : <<extend>>
+UpdateStore .> AddBook : <<extend>>
+UpdateStore .> AddCD : <<extend>>
+UpdateStore .> AddDVD : <<extend>>
+AddBook .> ValidateInput : <<include>>
+AddCD .> ValidateInput : <<include>>
+AddDVD .> ValidateInput : <<include>>
+@enduml

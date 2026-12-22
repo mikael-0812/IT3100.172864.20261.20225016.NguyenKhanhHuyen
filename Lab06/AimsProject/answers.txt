@@ -1,0 +1,74 @@
+LAB 06 ANSWERS
+
+1. Compare the top-level containers in AWT and Swing.
+
+AWT uses Frame as its main top-level window, while Swing uses JFrame. Frame is a heavyweight native AWT component. JFrame builds on AWT but adds Swing facilities such as a root pane, layered pane, glass pane, content pane, and direct support for a JMenuBar. Swing components should be added to the JFrame content pane.
+
+2. Compare AWT component class names with their Swing counterparts.
+
+Common mappings are Frame to JFrame, Dialog to JDialog, Panel to JPanel, Label to JLabel, Button to JButton, TextField to JTextField, TextArea to JTextArea, Checkbox to JCheckBox, Choice to JComboBox, and List to JList. Swing component names commonly add the J prefix. Most AWT controls are heavyweight native peers, while most Swing controls are lightweight Java components and provide more features.
+
+3. Compare event handling in AWT and Swing.
+
+Both toolkits use the delegation event model. A source component creates an event and sends it to registered listener objects, whose callback methods such as actionPerformed() handle the event. Swing reuses the java.awt.event listener interfaces used by AWT and also provides Swing-specific events and actions. GUI construction and updates should occur on the Event Dispatch Thread so that event handling and component state remain thread-safe.
+
+4. Compare the appearance of AWT and Swing applications.
+
+AWT controls are rendered by native operating-system peers, so their appearance follows the host platform and the available widgets can vary by platform. Swing paints most controls itself and supports pluggable look and feel. Swing interfaces are more consistent across platforms but can also be configured to resemble the current operating system. Default spacing, borders, fonts, and control styling can therefore differ between equivalent AWT and Swing applications.
+
+5. How is NumberGrid organized and how are its events handled?
+
+NumberGrid uses a BorderLayout for its content pane. The display is placed in NORTH and a JPanel with a 4-by-3 GridLayout is placed in CENTER. All digit, DEL, and C buttons share one ActionListener. A digit appends its action command, DEL removes the last digit only when one exists, and C clears the display.
+
+6. How is the AIMS Store Manager GUI organized?
+
+StoreManagerScreen uses BorderLayout. Its NORTH area contains the Options menu and AIMS header in a vertically arranged panel. Its CENTER area shows MediaStore panels in a three-column GridLayout inside a scroll pane. Each MediaStore displays subtype-specific information and creates a Play button only for Playable media. AddBookToStoreScreen, AddCompactDiscToStoreScreen, and AddDigitalVideoDiscToStoreScreen inherit their shared fields, menu, validation, and submission behavior from AddItemToStoreScreen. Every screen receives the same Store reference, so adding media changes the shared domain object rather than a copied store.
+
+
+LAB 05 ANSWERS PRESERVED FROM THE PREVIOUS LAB
+
+1. What is the return type of DigitalVideoDisc.toString()?
+
+The return type is String. The method overrides Object.toString() and returns a textual representation of the DVD.
+
+2. Which classes aggregate other classes, and do their constructors initialize their parts?
+
+Cart aggregates Media objects through its itemsOrdered list. Store aggregates Media objects through its itemsInStore list. CompactDisc aggregates Track objects through its tracks list. Book aggregates its author names. Aims owns references to one Store and one Cart.
+
+The Cart, Store, CompactDisc, and Book lists are initialized when their containing objects are constructed. A CompactDisc therefore always has an empty track list before tracks are added, and a Book always has an empty author list before authors are added. Aims receives initialized Store, Cart, and Scanner objects through its constructor.
+
+3. What happens if the object passed to Media.equals() is not a Media?
+
+The implementation first checks instanceof. It returns false when the object is not a Media, so no invalid cast occurs. If the object were cast to Media without this check, Java would throw ClassCastException at runtime.
+
+4. What is observed when different Media subclasses are stored in an ArrayList<Media> and toString() is called?
+
+Dynamic method dispatch invokes the toString() implementation of the actual runtime object. A Book is formatted as a book, a CompactDisc as a CD, and a DigitalVideoDisc as a DVD even though every reference in the list has the declared type Media. This is runtime polymorphism.
+
+5. What are the advantages of polymorphism?
+
+Polymorphism allows one common type to represent many specialized objects. Client code can work with Media instead of duplicating logic for Book, CompactDisc, and DigitalVideoDisc. It improves extensibility, reduces coupling and repeated conditional code, and lets overridden behavior be selected at runtime.
+
+6. How is inheritance useful for achieving polymorphism in Java?
+
+Inheritance establishes an is-a relationship. Because Book, Disc, CompactDisc, and DigitalVideoDisc inherit from Media, an object of any of these subclasses can be assigned to a Media reference. A subclass may override inherited methods such as toString(), and Java chooses the matching subclass implementation at runtime.
+
+7. What is the difference between polymorphism and inheritance?
+
+Inheritance is a mechanism for deriving a class from another class and reusing or specializing its state and behavior. Polymorphism is the ability to use objects of different concrete classes through a common supertype while obtaining type-specific behavior. Inheritance can enable subtype polymorphism, but the two concepts are not the same. Interfaces also provide polymorphism without inheriting implementation from a class.
+
+8. If Comparable is used, which class should implement it?
+
+Media should implement Comparable<Media> because every item being sorted in the cart is referenced as Media.
+
+9. How should compareTo() be implemented?
+
+For title-then-cost ordering, compareTo() should compare titles alphabetically first and, when the titles are equal, compare costs in decreasing order. For cost-then-title ordering, it should compare costs in decreasing order first and then titles alphabetically.
+
+10. Can Comparable provide both required ordering rules at the same time?
+
+No. A class has one natural ordering through one compareTo() implementation. Multiple independent orderings should be represented by separate Comparator<Media> implementations, which is the approach used in this project.
+
+11. How can DVDs use title, then decreasing length, then cost while other media use another rule?
+
+Use a separate Comparator<Media> for that context. The comparator can compare titles first; when both objects are DigitalVideoDisc instances and their titles are equal, it compares DVD length in decreasing order and then cost. Other media can follow the normal fallback rule. Alternatively, use a dedicated Comparator<DigitalVideoDisc> when sorting a DVD-only collection. A subclass should not define an incompatible Comparable ordering because mixed Media collections could then violate the comparison contract.

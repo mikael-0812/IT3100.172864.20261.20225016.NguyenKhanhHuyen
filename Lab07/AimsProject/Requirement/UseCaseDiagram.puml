@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+actor Customer
+actor "Store Manager" as Manager
+rectangle "AIMS (JavaFX Customer / Swing Store Manager)" {
+  usecase "View store" as View
+  usecase "Play CD or DVD" as Play
+  usecase "Report playback failure" as Failure
+  usecase "Add media to cart" as Add
+  usecase "View cart and total" as Cart
+  usecase "Filter by ID or title" as Filter
+  usecase "Sort cart" as Sort
+  usecase "Remove from cart" as Remove
+  usecase "Place order" as Order
+  usecase "Add book" as Book
+  usecase "Add CD with tracks" as CD
+  usecase "Add DVD" as DVD
+  usecase "Validate media input" as Validate
+}
+Customer --> View
+Customer --> Cart
+Customer --> Add
+Customer --> Play
+Customer --> Order
+Customer --> Filter
+Customer --> Sort
+Customer --> Remove
+Manager --> View
+Manager --> Play
+Manager --> Book
+Manager --> CD
+Manager --> DVD
+Failure ..> Play : <<extend>> [invalid length]
+Filter ..> Cart : <<extend>>
+Sort ..> Cart : <<extend>>
+Remove ..> Cart : <<extend>>
+Book ..> Validate : <<include>>
+CD ..> Validate : <<include>>
+DVD ..> Validate : <<include>>
+@enduml

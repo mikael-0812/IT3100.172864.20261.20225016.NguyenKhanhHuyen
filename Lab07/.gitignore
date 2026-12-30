@@ -1,0 +1,11 @@
+bin/
+build/
+out/
+*.class
+*.asta.lock
+javafx-sdk*/
+openjfx*/
+*.jar
+*.jmod
+*.dll
+OOP-Lab07-JavaFX-ExceptionHandling.pdf

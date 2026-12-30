@@ -1,0 +1,47 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "java.debug.settings.forceBuildBeforeLaunch": false
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Build Lab07",
+                "type": "process",
+                "command": "powershell.exe",
+                "args": [
+                    "-NoProfile",
+                    "-Command",
+                    "if (!(Test-Path -LiteralPath \"$env:JAVAFX_LIB/javafx.fxml.jar\")) { throw 'Set JAVAFX_LIB to the JavaFX SDK lib directory.' }\njavac -encoding UTF-8 --module-path \"$env:JAVAFX_LIB\" --add-modules 'javafx.controls,javafx.fxml' -d bin (Get-ChildItem src -Recurse -Filter *.java).FullName\nexit $LASTEXITCODE"
+                ],
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "problemMatcher": []
+            }
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "type": "java",
+                "name": "Painter (Lab07)",
+                "request": "launch",
+                "preLaunchTask": "Build Lab07",
+                "projectName": "GUIProject07",
+                "mainClass": "hust.soict.computerscience.javafx.Painter",
+                "classPaths": [
+                    "${workspaceFolder}/bin",
+                    "${workspaceFolder}/src"
+                ],
+                "vmArgs": "--module-path \"${env:JAVAFX_LIB}\" --add-modules javafx.controls,javafx.fxml"
+            }
+        ]
+    }
+}

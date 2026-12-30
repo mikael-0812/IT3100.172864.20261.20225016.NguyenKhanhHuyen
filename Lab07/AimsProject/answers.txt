@@ -1,0 +1,26 @@
+LAB 07 – JAVAFX VÀ XỬ LÝ NGOẠI LỆ
+Nguyễn Khánh Huyền – 20225016
+
+Mục 11 (trang 38). Điều gì xảy ra nếu không cập nhật các nơi gọi play() để bắt PlayerException?
+
+PlayerException kế thừa trực tiếp Exception nên là ngoại lệ được kiểm tra khi biên dịch (checked exception). Khi Playable.play() khai báo throws PlayerException, nếu phương thức gọi không bắt ngoại lệ này và cũng không khai báo truyền nó lên trên thì javac báo lỗi biên dịch. Điều này vẫn đúng khi dữ liệu thử có thời lượng hợp lệ. Trình biên dịch xét khai báo của phương thức theo kiểu tham chiếu tại điểm gọi.
+
+Nếu phương thức gọi khai báo throws PlayerException, trách nhiệm xử lý chuyển lên phương thức gọi nó. Nếu ngoại lệ lan ra ngoài main mà không được bắt, luồng main kết thúc bất thường. Với trình xử lý sự kiện, ứng dụng bắt lỗi ngay khi người dùng bấm Play và hiển thị thông báo để họ tiếp tục thao tác.
+
+Mục 9–10 và 13. Áp dụng xử lý ngoại lệ trong AIMS
+
+- Checked exception buộc nơi gọi phải bắt hoặc khai báo truyền tiếp. Ví dụ, PlayerException báo lỗi phát đĩa và IOException báo lỗi tải FXML.
+- Unchecked exception như IllegalArgumentException thuộc nhánh RuntimeException. Java không bắt buộc khai báo hoặc bắt loại lỗi này. Constructor từ chối tiêu đề trống, giá âm, NaN và vô cực trước khi cấp ID.
+- throw là câu lệnh ném một đối tượng ngoại lệ tại điểm phát hiện lỗi. throws là phần khai báo các kiểu ngoại lệ có thể thoát khỏi phương thức.
+- try chứa thao tác có thể thất bại. catch xử lý ngoại lệ phù hợp. Nên bắt kiểu cụ thể ở nơi có thể phản hồi hoặc khôi phục trạng thái.
+- Ủy quyền xử lý ngoại lệ (exception delegation) cho phép tầng nghiệp vụ truyền lỗi đến nơi có đủ thông tin để xử lý. DVD và Track có thể được tạo với thời lượng 0 nhưng sẽ báo lỗi khi phát.
+- Nếu CD có tổng thời lượng dương nhưng một bài không phát được, CompactDisc bắt PlayerException của Track rồi ném PlayerException mới có tên CD và giữ lỗi gốc trong cause. Có thể lấy nguyên nhân bằng getCause().
+- getMessage() trả về thông điệp, toString() thường gồm tên kiểu và thông điệp, printStackTrace() giúp lần theo các điểm gọi và chuỗi nguyên nhân. Console hiển thị thông điệp lỗi, Swing dùng JOptionPane, JavaFX dùng Alert loại ERROR.
+
+Mục 12. So sánh Media
+
+Hai Media bằng nhau khi có cùng tiêu đề và giá, kể cả khi khác lớp con. equals(null) và so sánh với kiểu khác trả về false. hashCode dùng cùng hai trường. Thứ tự tự nhiên so sánh tiêu đề tăng dần rồi giá giảm dần. Hai đối tượng bằng nhau cho kết quả compareTo bằng 0. Hai Comparator riêng vẫn hỗ trợ sắp xếp theo tiêu đề hoặc theo giá.
+
+Tài liệu mục 13
+IBM Developer – https://developer.ibm.com/tutorials/j-perry-exceptions/
+Microsoft Learn – https://learn.microsoft.com/en-us/cpp/cpp/errors-and-exception-handling-modern-cpp?view=vs-2019#basic-guidelines

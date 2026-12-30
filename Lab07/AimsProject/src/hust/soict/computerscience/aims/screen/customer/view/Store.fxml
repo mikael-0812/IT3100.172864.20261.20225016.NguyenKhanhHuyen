@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" alignment="CENTER" style="-fx-padding: 0 0 0 20;" prefWidth="1024" prefHeight="768">
+    <HBox alignment="CENTER" prefHeight="100" minHeight="100" style="-fx-padding: 0 20 0 10;">
+        <Label text="AIMS" style="-fx-font-size: 50px; -fx-text-fill: #004cff;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnViewCart" text="View Cart" prefWidth="100" prefHeight="50" onAction="#btnViewCartPressed"/>
+    </HBox>
+    <ScrollPane prefWidth="1024" prefHeight="760" fitToWidth="true" VBox.vgrow="ALWAYS">
+        <GridPane fx:id="gridPane" prefWidth="0" prefHeight="0"/>
+    </ScrollPane>
+</VBox>

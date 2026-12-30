@@ -1,0 +1,12 @@
+@startuml
+title AIMS Lab07 - Checked exception
+hide empty members
+class "java.lang.Throwable" as Throwable
+class "java.lang.Exception" as Exception
+class "hust.soict.computerscience.aims.exception.PlayerException" as PlayerException {
+  +PlayerException(message: String)
+  +PlayerException(message: String, cause: Throwable)
+}
+Throwable <|-- Exception
+Exception <|-- PlayerException
+@enduml

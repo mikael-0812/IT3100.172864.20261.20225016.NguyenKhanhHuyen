@@ -1,0 +1,126 @@
+@startuml
+title AIMS - Lab07
+hide empty members
+skinparam classAttributeIconSize 0
+package media {
+  interface "Comparable<Media>" as ComparableMedia
+  interface "Comparator<Media>" as ComparatorMedia
+  class MediaComparatorByTitleCost
+  class MediaComparatorByCostTitle
+  abstract class Media {
+    -id: int
+    -title: String
+    -category: String
+    -cost: float
+    +equals(other: Object): boolean
+    +hashCode(): int
+    +compareTo(other: Media): int
+  }
+  abstract class Disc {
+    -director: String
+    +getLength(): int
+  }
+  class Book {
+    -authors: ArrayList<String>
+    -content: String
+    +addAuthor(name: String): boolean
+    +removeAuthor(name: String): boolean
+  }
+  class DigitalVideoDisc
+  class CompactDisc {
+    -artist: String
+    +addTrack(track: Track): boolean
+    +removeTrack(track: Track): boolean
+    +getLength(): int
+  }
+  class Track {
+    -title: String
+    -length: int
+  }
+  interface Playable {
+    +play(): void throws PlayerException
+  }
+  ComparableMedia <|.. Media
+  ComparatorMedia <|.. MediaComparatorByTitleCost
+  ComparatorMedia <|.. MediaComparatorByCostTitle
+  Media <|-- Disc
+  Media <|-- Book
+  Disc <|-- DigitalVideoDisc
+  Disc <|-- CompactDisc
+  CompactDisc o-- "0..*" Track
+  Playable <|.. CompactDisc
+  Playable <|.. Track
+  Playable <|.. DigitalVideoDisc
+}
+class PlayerException
+Throwable <|-- Exception
+Exception <|-- PlayerException
+DigitalVideoDisc ..> PlayerException : throws
+Track ..> PlayerException : throws
+CompactDisc ..> PlayerException : wraps
+Playable ..> PlayerException : throws
+class Cart {
+  -itemsOrdered: ObservableList<Media>
+  +addMedia(media: Media): boolean
+  +removeMedia(media: Media): boolean
+  +totalCost(): float
+  +clear(): void
+}
+class Store {
+  -itemsInStore: ArrayList<Media>
+  +addMedia(media: Media): boolean
+  +removeMedia(media: Media): boolean
+}
+Cart o-- "0..20" Media
+Store o-- "0..100" Media
+Aims --> Cart
+Aims --> Store
+Aims ..> PlayerException : catches
+package "screen.customer" {
+  class CustomerApplication
+  package controller {
+    class ViewStoreController
+    class ItemController
+    class CartController {
+      -filtered: FilteredList<Media>
+      -showFilteredMedia(): void
+      -updateButtonBar(media: Media): void
+    }
+  }
+  CustomerApplication ..> ViewStoreController
+  ViewStoreController ..> ItemController
+  ViewStoreController ..> CartController
+  CartController ..> ViewStoreController
+  CartController ..> ItemController : play
+}
+Application <|-- CustomerApplication
+CustomerApplication ..> Aims : createDefaultStore()
+CustomerApplication ..> Cart : creates
+ViewStoreController --> Store
+ViewStoreController --> Cart
+CartController --> Cart
+CartController --> Store
+ItemController --> Cart
+ItemController --> Media
+ItemController ..> PlayerException : catches
+package "screen.manager" {
+  class StoreManagerScreen
+  abstract class AddItemToStoreScreen
+  class MediaStore
+  StoreManagerScreen ..> MediaStore
+  StoreManagerScreen ..> AddBookToStoreScreen
+  StoreManagerScreen ..> AddCompactDiscToStoreScreen
+  StoreManagerScreen ..> AddDigitalVideoDiscToStoreScreen
+  AddItemToStoreScreen <|-- AddBookToStoreScreen
+  AddItemToStoreScreen <|-- AddCompactDiscToStoreScreen
+  AddItemToStoreScreen <|-- AddDigitalVideoDiscToStoreScreen
+}
+JFrame <|-- StoreManagerScreen
+JFrame <|-- AddItemToStoreScreen
+JPanel <|-- MediaStore
+StoreManagerScreen --> Store
+AddItemToStoreScreen --> Store
+MediaStore --> Media
+MediaStore ..> PlayerException : catches
+ItemController ..> MediaStore : playback text
+@enduml

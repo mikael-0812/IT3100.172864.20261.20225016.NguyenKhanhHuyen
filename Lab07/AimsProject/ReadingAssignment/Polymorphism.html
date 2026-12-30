@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lab 05 Reading Assignment - Polymorphism</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 48px; line-height: 1.5; color: #222; }
+h1 { text-align: center; font-size: 24px; }
+h2 { font-size: 18px; margin-top: 28px; }
+p { text-align: justify; }
+</style>
+</head>
+<body>
+<h1>Lab 05 Reading Assignment: Polymorphism</h1>
+<h2>1. What are the advantages of polymorphism?</h2>
+<p>Polymorphism allows a program to use one common type for objects with different concrete implementations. In AIMS, Cart and Store can manage Media objects without duplicating their logic for Book, CompactDisc, and DigitalVideoDisc. This reduces coupling and repeated conditional code. It also improves extensibility because a new Media subclass can participate in existing operations while providing its own overridden behavior.</p>
+<h2>2. How is inheritance useful for achieving polymorphism in Java?</h2>
+<p>Inheritance creates an is-a relationship between a subclass and its superclass. Book and Disc inherit from Media, while CompactDisc and DigitalVideoDisc inherit from Disc. Therefore, instances of all these classes can be assigned to Media references and stored in the same collection. When an overridden method such as toString() is invoked through a Media reference, Java selects the implementation belonging to the actual runtime object. Interfaces provide the same substitutability for behavior: CD, DVD, and Track implement Playable, so each can be played through a Playable reference.</p>
+<h2>3. What are the differences between polymorphism and inheritance in Java?</h2>
+<p>Inheritance is a class-design mechanism used to derive a class from another class, reuse accessible members, and specialize behavior. Polymorphism is the ability to treat different objects through a common type while preserving their type-specific behavior. Inheritance is one way to enable subtype polymorphism, but the concepts are distinct. Java interfaces can provide polymorphism without sharing class implementation, and inheritance by itself does not require a client to use objects polymorphically.</p>
+</body>
+</html>
